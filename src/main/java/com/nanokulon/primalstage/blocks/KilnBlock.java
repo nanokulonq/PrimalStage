@@ -3,6 +3,7 @@ package com.nanokulon.primalstage.blocks;
 import com.nanokulon.primalstage.blocks.entity.KilnBlockEntity;
 import com.nanokulon.primalstage.init.ModBlockEntities;
 import com.nanokulon.primalstage.recipes.KilnRecipe;
+import com.nanokulon.primalstage.init.ModTags;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
@@ -50,8 +51,16 @@ public class KilnBlock extends BlockWithEntity {
         return checkType(type, ModBlockEntities.KILN_BLOCK_ENTITY, KilnBlockEntity::tick);
     }
 
+   //public boolean isHeatSource(Block block) {
+   //     return block.isIn(ModTags.HEAT_SOURCE);
+    // }
+
     public boolean isLit(World world, BlockPos pos){
-        return world.getBlockState(pos.down(1)).getBlock().equals(Blocks.FIRE);
+        try {
+            return world.getBlockState(pos.down(1)).getBlock().equals(Blocks.FIRE) || world.getBlockState(pos.down(1)).get(Properties.LIT);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @Override
@@ -82,7 +91,7 @@ public class KilnBlock extends BlockWithEntity {
         if(hit.getSide() != state.get(FACING)){
             return ActionResult.CONSUME;
         }
-        if(player.isSneaking()){
+        if(player.isSneaking() || player.getStackInHand(hand).isIn(ModTags.KILN_REMOVAL_ITEM)){
             if(!world.isClient && ((KilnBlockEntity) blockEntity).getItem(player, 0)){
                 world.playSound(null, pos, SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 1.0f, 0.8f + world.random.nextFloat() * 0.4f);
                 return ActionResult.SUCCESS;
