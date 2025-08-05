@@ -1,0 +1,8 @@
+{
+    "replace": false,
+    "values": [
+        "minecraft:fire",
+	    "minecraft:campfire{BlockStateTag:{lit:'true'}}",
+        "tfc:firepirt{BlockStateTag:{lit:'true'}}"
+    ]
+}
