@@ -2,6 +2,7 @@ package com.nanokulon.primalstage.blocks.entity;
 
 import com.nanokulon.primalstage.init.ModBlockEntities;
 import com.nanokulon.primalstage.init.ModRecipes;
+import com.nanokulon.primalstage.init.ModTags;
 import com.nanokulon.primalstage.recipes.KilnRecipe;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -16,6 +17,7 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.recipe.RecipeManager;
+import net.minecraft.state.property.Properties;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -57,9 +59,18 @@ public class KilnBlockEntity extends BlockEntity {
         }
     }
 
+    //public boolean isHeatSource(BlockState state) {
+    //    return state.isIn(ModTags.HEAT_SOURCE);
+    //}
+
     public boolean isLit(World world, BlockPos pos){
-        return world.getBlockState(pos.down(1)).getBlock().equals(Blocks.FIRE);
+        try {
+            return world.getBlockState(pos.down(1)).getBlock().equals(Blocks.FIRE) || world.getBlockState(pos.down(1)).get(Properties.LIT);
+        } catch (Exception e) {
+            return false;
+        }
     }
+
 
     public Optional<KilnRecipe> getRecipeFor(ItemStack stack) {
         if (this.itemsBeingCooked.stream().noneMatch(ItemStack::isEmpty)) {
